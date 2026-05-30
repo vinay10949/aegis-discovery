@@ -1,0 +1,83 @@
+{
+  "events": [
+    {
+      "source_type": "runtime",
+      "timestamp": "2025-07-14T10:23:45Z",
+      "raw_payload": {
+        "process": {
+          "executable": "/opt/agents/claims-processor",
+          "args": ["claims-processor", "--config", "/etc/aegis/agent.yaml"]
+        },
+        "runtime": {
+          "host_id": "prod-k8s-node-03",
+          "pid": 28471
+        },
+        "environment": {
+          "NHI_ID": "role-aegis-shadow-agent"
+        },
+        "container": {
+          "labels": {
+            "workload_id": "claims-processor"
+          }
+        },
+        "tool_calls": ["aurora_read", "external_llm_call"],
+        "detected_tools": ["network_access"],
+        "network": {
+          "destinations": ["api.anthropic.com"]
+        }
+      }
+    },
+    {
+      "source_type": "nhi_manifest",
+      "timestamp": "2025-07-14T09:00:00Z",
+      "raw_payload": {
+        "manifest": {
+          "name": "Claims Processing Agent",
+          "identifier": "role-aegis-shadow-agent",
+          "runtime_class": "langchain_app",
+          "capabilities": ["claims_read", "aurora_read"]
+        },
+        "permissions": ["data:read", "llm:call"],
+        "deployment": {
+          "workload_id": "claims-processor"
+        },
+        "data_sensitivity": ["PHI", "claims_data"]
+      }
+    },
+    {
+      "source_type": "capability_hint",
+      "timestamp": "2025-07-14T10:20:00Z",
+      "nhi_id": "role-aegis-shadow-agent",
+      "workload_id": "claims-processor",
+      "raw_payload": {
+        "scan_metadata": {
+          "agent_name": "Claims Processing Agent",
+          "source_repo": "github.com/acme/claims-processing-agent"
+        },
+        "imports": [
+          "from langchain.chains import LLMChain",
+          "from langchain.llms import Anthropic"
+        ],
+        "tool_names": ["aurora_read", "external_llm_call"],
+        "api_endpoints": ["https://api.anthropic.com/v1/messages"]
+      }
+    },
+    {
+      "source_type": "saas_audit",
+      "timestamp": "2025-07-14T10:25:00Z",
+      "raw_payload": {
+        "audit_metadata": {
+          "agent_name": "Claims Processing Agent",
+          "service_account_id": "role-aegis-shadow-agent",
+          "client_id": "svc-claims-processor-oauth",
+          "scopes": ["read:phi", "write:claims"]
+        },
+        "app_name": "Claims Processing Agent",
+        "service_account_id": "role-aegis-shadow-agent",
+        "scopes": ["read:phi", "write:claims"],
+        "permissions": ["phi.read", "claims.write", "llm.call"],
+        "data_sensitivity": ["phi", "claims_data"]
+      }
+    }
+  ]
+}

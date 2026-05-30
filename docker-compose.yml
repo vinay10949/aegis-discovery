@@ -1,0 +1,87 @@
+# Aegis Discovery MVP — Docker Compose Configuration
+#
+# Services:
+#   - postgres:      PostgreSQL 16 database with persistent volume
+#   - aegis-app:     FastAPI application server
+#
+# Usage:
+#   docker compose up -d                              # Start all services
+#   docker compose up -d aegis-app                    # Start app + dependencies only
+#   docker compose logs -f aegis-app                  # Follow application logs
+#   docker compose down                               # Stop all services
+#   docker compose down -v                            # Stop and remove volumes (resets DB)
+#
+# After startup, the API is available at http://localhost:8000
+# API docs: http://localhost:8000/docs
+
+services:
+  # ── PostgreSQL Database (Aegis primary) ───────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: aegis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aegis_discovery
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: aegis
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegis_discovery -q"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    networks:
+      - aegis-network
+
+  # ── Aegis Discovery API ──────────────────────────────────────────
+  aegis-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aegis-app
+    restart: unless-stopped
+    environment:
+      # ── Store Configuration ──────────────────────────────────────
+      AEGIS_STORE_BACKEND: postgres
+      AEGIS_DATABASE_URL: postgresql+asyncpg://aegis:aegis@postgres:5432/aegis_discovery
+
+      # ── PostgreSQL Wait Configuration (used by entrypoint) ───────
+      AEGIS_PG_MAX_RETRIES: "60"
+      AEGIS_PG_RETRY_INTERVAL: "3"
+
+      # ── API Server ───────────────────────────────────────────────
+      AEGIS_API_HOST: 0.0.0.0
+      AEGIS_API_PORT: 8000
+      AEGIS_DEBUG: "false"
+
+      # ── LLM Configuration (override for your setup) ──────────────
+      AEGIS_LLM_MODEL_NAME: gemma4:31b
+      AEGIS_LLM_BASE_URL: http://host.docker.internal:1234/v1
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - aegis-network
+
+# ── Persistent Volumes ─────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+
+# ── Network ────────────────────────────────────────────────────────────
+networks:
+  aegis-network:
+    driver: bridge

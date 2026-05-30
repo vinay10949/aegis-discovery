@@ -1,0 +1,20 @@
+{
+  "source_type": "capability_hint",
+  "timestamp": "2025-07-14T08:45:00Z",
+  "raw_payload": {
+    "scan_metadata": {
+      "agent_name": "repo-only-agent",
+      "source_repo": "github.com/acme/crewai-task-runner"
+    },
+    "imports": [
+      "from crewai import Agent, Task",
+      "from crewai.tools import tool"
+    ],
+    "import_analysis": [
+      "from crewai import Agent, Task"
+    ],
+    "tool_names": ["web_search", "code_executor"],
+    "permissions": ["network:access", "code:execute"],
+    "source_repo": "github.com/acme/crewai-task-runner"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_type": "nhi_manifest",
+  "timestamp": "2025-07-14T09:30:00Z",
+  "raw_payload": {
+    "manifest": {
+      "name": "Cloud Orchestrator",
+      "identifier": "role-cloud-orchestrator",
+      "runtime_class": "langgraph_agent",
+      "capabilities": ["orchestrate", "llm_call"]
+    },
+    "permissions": ["data:read", "llm:call"],
+    "deployment": {
+      "workload_id": "cloud-orchestrator-svc",
+      "name": "cloud-orchestrator-deployment"
+    },
+    "data_sensitivity": ["PII"]
+  }
+}

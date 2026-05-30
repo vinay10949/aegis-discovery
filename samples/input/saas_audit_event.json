@@ -1,0 +1,22 @@
+{
+  "source_type": "saas_audit",
+  "timestamp": "2025-07-14T10:25:00Z",
+  "raw_payload": {
+    "audit_metadata": {
+      "agent_name": "Claims Processing Agent",
+      "service_account_id": "role-aegis-shadow-agent",
+      "client_id": "svc-claims-processor-oauth",
+      "scopes": ["read:phi", "write:claims", "admin:llm_endpoints"]
+    },
+    "app_name": "Claims Processing Agent",
+    "client_name": "claims-processor-sa",
+    "client_id": "svc-claims-processor-oauth",
+    "service_account_id": "role-aegis-shadow-agent",
+    "scopes": ["read:phi", "write:claims", "admin:llm_endpoints"],
+    "permissions": ["phi.read", "claims.write", "llm.call"],
+    "api_endpoints": ["api.anthropic.com/v1/messages"],
+    "webhook_urls": ["https://hooks.internal/claims-events"],
+    "integration_type": "oauth_service_account",
+    "data_sensitivity": ["phi", "claims_data"]
+  }
+}

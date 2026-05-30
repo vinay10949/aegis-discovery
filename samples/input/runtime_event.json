@@ -1,0 +1,29 @@
+{
+  "source_type": "runtime",
+  "timestamp": "2025-07-14T10:23:45Z",
+  "raw_payload": {
+    "process": {
+      "executable": "/opt/agents/claims-processor",
+      "args": ["claims-processor", "--config", "/etc/aegis/agent.yaml"]
+    },
+    "runtime": {
+      "host_id": "prod-k8s-node-03",
+      "pid": 28471
+    },
+    "environment": {
+      "NHI_ID": "role-aegis-shadow-agent",
+      "AEGIS_DEPLOYMENT": "claims-svc"
+    },
+    "container": {
+      "labels": {
+        "workload_id": "claims-processor"
+      },
+      "pod_name": "claims-processor-7d8f9c6b5-xk2lm"
+    },
+    "tool_calls": ["aurora_read", "external_llm_call", "file_read"],
+    "detected_tools": ["network_access", "subprocess_exec"],
+    "network": {
+      "destinations": ["api.anthropic.com", "internal-claims-db.internal"]
+    }
+  }
+}

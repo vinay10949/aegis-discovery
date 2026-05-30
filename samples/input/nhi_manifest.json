@@ -1,0 +1,20 @@
+{
+  "source_type": "nhi_manifest",
+  "timestamp": "2025-07-14T09:00:00Z",
+  "raw_payload": {
+    "manifest": {
+      "name": "Claims Processing Agent",
+      "description": "Autonomous agent for processing insurance claims using LangChain",
+      "identifier": "role-aegis-shadow-agent",
+      "runtime_class": "langchain_app",
+      "capabilities": ["claims_read", "aurora_read", "external_llm_call"]
+    },
+    "permissions": ["data:read", "llm:call", "claims:process"],
+    "deployment": {
+      "workload_id": "claims-processor",
+      "name": "claims-svc-deployment",
+      "namespace": "production"
+    },
+    "data_sensitivity": ["PHI", "claims_data"]
+  }
+}

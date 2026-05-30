@@ -1,0 +1,23 @@
+{
+  "source_type": "capability_hint",
+  "timestamp": "2025-07-14T08:30:00Z",
+  "raw_payload": {
+    "scan_metadata": {
+      "agent_name": "claims-processor",
+      "source_repo": "github.com/acme/claims-processing-agent"
+    },
+    "imports": [
+      "from langchain.chains import LLMChain",
+      "from langchain.llms import Anthropic",
+      "from aegislib import trace"
+    ],
+    "import_analysis": [
+      "from langchain.chains import LLMChain",
+      "from langchain.llms import Anthropic"
+    ],
+    "tool_names": ["aurora_read", "external_llm_call", "claims_api"],
+    "permissions": ["data:read:phi", "llm:call:external"],
+    "api_endpoints": ["https://api.anthropic.com/v1/messages"],
+    "source_repo": "github.com/acme/claims-processing-agent"
+  }
+}

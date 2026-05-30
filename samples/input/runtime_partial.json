@@ -1,0 +1,16 @@
+{
+  "source_type": "runtime",
+  "timestamp": "2025-07-14T11:00:00Z",
+  "raw_payload": {
+    "process": {
+      "executable": "/opt/agents/mystery-agent",
+      "args": ["mystery-agent"]
+    },
+    "runtime": {
+      "host_id": "prod-k8s-node-05",
+      "pid": 99123
+    },
+    "tool_calls": ["file_read", "http_request"],
+    "detected_tools": ["network_access", "file_access"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source_type": "runtime",
+  "timestamp": "2025-07-14T12:00:00Z",
+  "raw_payload": {
+    "process": {
+      "executable": "/opt/agents/full-identity-agent",
+      "args": ["full-identity-agent", "--mode", "production"]
+    },
+    "runtime": {
+      "host_id": "prod-k8s-node-01",
+      "pid": 45678
+    },
+    "environment": {
+      "NHI_ID": "role-full-identity-agent",
+      "AEGIS_DEPLOYMENT": "full-identity-svc"
+    },
+    "container": {
+      "labels": {
+        "workload_id": "full-identity-processor"
+      },
+      "pod_name": "full-identity-processor-5a4b3c2d1-e8f7g6"
+    },
+    "tool_calls": ["data_read", "llm_call", "file_read", "http_request"],
+    "detected_tools": ["network_access", "file_access", "subprocess_exec"],
+    "network": {
+      "destinations": ["api.anthropic.com", "internal-data-db.internal"]
+    }
+  }
+}

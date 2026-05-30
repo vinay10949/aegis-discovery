@@ -1,0 +1,19 @@
+{
+  "source_type": "saas_audit",
+  "timestamp": "2025-07-14T10:45:00Z",
+  "raw_payload": {
+    "audit_metadata": {
+      "agent_name": "SaaS Integration Bot",
+      "client_id": "svc-integration-bot-oauth"
+    },
+    "app_name": "SaaS Integration Bot",
+    "client_name": "integration-bot",
+    "client_id": "svc-integration-bot-oauth",
+    "scopes": ["read:confidential", "write:reports", "admin:integrations"],
+    "permissions": ["data.read", "reports.write", "admin.access"],
+    "api_endpoints": ["api.openai.com/v1/chat/completions"],
+    "webhook_urls": ["https://hooks.internal/integration-events"],
+    "integration_type": "oauth_service_account",
+    "data_sensitivity": ["confidential", "financial"]
+  }
+}

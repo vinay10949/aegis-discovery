@@ -1,0 +1,110 @@
+{
+  "agent_id": "agent-c1159b27ea3f",
+  "name": "Claims Processing Agent",
+  "correlation_confidence": 0.95,
+  "correlation_evidence": [
+    "NHI ID 'role-aegis-shadow-agent' matched existing agent (weight=1.00)",
+    "Workload ID 'claims-processor' matched existing agent (weight=0.80)"
+  ],
+  "identity": {
+    "nhi_id": "role-aegis-shadow-agent",
+    "host_id": "prod-k8s-node-03",
+    "pid": 28471,
+    "workload_id": "claims-processor"
+  },
+  "framework": "langchain",
+  "type": "agentic_llm",
+  "classification_confidence": 0.85,
+  "provider": "anthropic",
+  "data_classes": ["phi", "claims_data"],
+  "tools": ["aurora_read", "external_llm_call", "network", "data_read", "data_write"],
+  "risk_score": 90,
+  "risk_tier": "high",
+  "risk_score_breakdown": {
+    "scope": 15,
+    "sensitivity": 25,
+    "autonomy": 25,
+    "drift": 25,
+    "weights": {
+      "scope": 1.0,
+      "sensitivity": 1.0,
+      "autonomy": 1.0,
+      "drift": 1.0
+    },
+    "tier_thresholds": {
+      "low_max": 39,
+      "medium_max": 69
+    }
+  },
+  "risk_findings": [
+    {
+      "finding_id": "find-a1b2c3d4e5f6",
+      "rule_id": "phi-external-llm",
+      "severity": "high",
+      "description": "Agent 'Claims Processing Agent' accesses PHI/PII data (phi) and calls external LLM endpoints (external_llm_call, https://api.anthropic.com/v1/messages) without evidence of redaction or encryption in the data path.",
+      "evidence_chain": [
+        "Agent accesses data tagged as: phi",
+        "Agent calls external LLM endpoints: external_llm_call, https://api.anthropic.com/v1/messages",
+        "No redaction or encryption safeguards detected in data path"
+      ],
+      "evidence": {
+        "phi_sensitive_tags": ["phi"],
+        "external_llm_endpoints": ["external_llm_call", "https://api.anthropic.com/v1/messages"],
+        "safeguards_detected": false
+      },
+      "score_contribution": 30
+    },
+    {
+      "finding_id": "find-f7e8d9c0b1a2",
+      "rule_id": "no-aegis-sdk",
+      "severity": "medium",
+      "description": "Agent 'Claims Processing Agent' is classified as agentic_llm with network access but lacks Aegis SDK integration, meaning its actions are not observable. Missing signals: No Aegis-related capabilities detected; No Aegis SDK imports found; No Aegis environment variables found.",
+      "evidence_chain": [
+        "Agent classified as agentic_llm (autonomous)",
+        "Agent has network access but no Aegis SDK integration",
+        "No Aegis-related capabilities detected",
+        "No Aegis SDK imports found",
+        "No Aegis environment variables found"
+      ],
+      "evidence": {
+        "agent_type": "agentic_llm",
+        "framework": "langchain",
+        "missing_observability_signals": [
+          "No Aegis-related capabilities detected",
+          "No Aegis SDK imports found",
+          "No Aegis environment variables found"
+        ],
+        "has_network_access": true
+      },
+      "score_contribution": 20
+    }
+  ],
+  "policy_recommendations": [
+    {
+      "policy_id": "pol-g3h4i5j6k7l8",
+      "policy_name": "phi-handling-v3",
+      "confidence": 0.98,
+      "priority": "high",
+      "evidence": [
+        "[phi-external-llm] Agent accesses data tagged as: phi",
+        "[phi-external-llm] Agent calls external LLM endpoints: external_llm_call, https://api.anthropic.com/v1/messages",
+        "[phi-external-llm] No redaction or encryption safeguards detected in data path"
+      ],
+      "rationale": "Agent 'Claims Processing Agent' has been detected accessing phi data and transmitting it to external LLM endpoints (external_llm_call, https://api.anthropic.com/v1/messages) without evidence of redaction or encryption. This represents a direct PHI exposure risk. The phi-handling-v3 policy mandates data redaction, encryption, and audit controls to prevent unauthorized disclosure of sensitive health and personal information."
+    },
+    {
+      "policy_id": "pol-m9n0o1p2q3r4",
+      "policy_name": "audit-all-llm-calls",
+      "confidence": 0.88,
+      "priority": "medium",
+      "evidence": [
+        "[no-aegis-sdk] Agent classified as agentic_llm (autonomous)",
+        "[no-aegis-sdk] Agent has network access but no Aegis SDK integration",
+        "[no-aegis-sdk] No Aegis-related capabilities detected",
+        "[no-aegis-sdk] No Aegis SDK imports found",
+        "[no-aegis-sdk] No Aegis environment variables found"
+      ],
+      "rationale": "Agent 'Claims Processing Agent' is classified as agentic_llm with network access but operates without Aegis SDK integration, making its actions unobservable. Without the SDK, there is no way to audit LLM calls, detect prompt injection, or monitor for capability drift. The audit-all-llm-calls policy ensures all autonomous agents are brought under observability coverage."
+    }
+  ]
+}
